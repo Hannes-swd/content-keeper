@@ -1,0 +1,1617 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d0a0a 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.nav {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 15px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+
+.nav-left {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.nav-toggle {
+    background: #dc143c;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+    transition: all 0.3s ease;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.nav-toggle:hover {
+    background: #b01030;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 20, 60, 0.5);
+}
+
+.user-menu {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.logout-btn {
+    background: #dc143c;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+    flex-shrink: 0;
+}
+
+.logout-btn:hover {
+    background: #b01030;
+    transform: scale(1.1);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 10px;
+    background: rgba(0, 0, 0, 0.95);
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 10px;
+    min-width: 200px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 1001;
+}
+
+.dropdown-menu.show {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+.user-info {
+    padding: 10px;
+    color: #ccc;
+    border-bottom: 1px solid #333;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    background: none;
+    border: none;
+    color: #ccc;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.dropdown-item:hover {
+    background: #dc143c;
+    color: white;
+}
+
+.container {
+    max-width: 600px;
+    margin: 120px auto 0;
+    padding: 0 15px;
+}
+
+.container.archive {
+    max-width: 1400px;
+}
+
+.container.auth {
+    max-width: 400px;
+}
+
+.card {
+    background: #1a1a1a;
+    border-radius: 20px;
+    padding: 8%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+}
+
+h1 {
+    color: #fff;
+    margin-bottom: 8%;
+    font-size: 28px;
+    text-align: center;
+}
+
+h2 {
+    color: #fff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 6%;
+}
+
+.textarea-wrapper {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 4%;
+    border: 2px solid #333;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+    background: #0a0a0a;
+    color: white;
+}
+
+textarea {
+    min-height: 120px;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #dc143c;
+}
+
+/* File Upload Styles - NEUES LAYOUT */
+.file-upload-wrapper {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.file-upload-area {
+    width: 100%;
+    border: 2px dashed #dc143c;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    background: rgba(220, 20, 60, 0.05);
+    cursor: pointer;
+}
+
+.file-upload-area.drag-over {
+    background: rgba(220, 20, 60, 0.15);
+    border-color: #ff4444;
+}
+
+.file-upload-btn {
+    padding: 12px 24px;
+    background: #dc143c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.file-upload-btn:hover {
+    background: #b01030;
+    transform: translateY(-2px);
+}
+
+.drag-drop-text {
+    font-size: 14px;
+    color: #999;
+}
+
+.file-upload-area.has-file {
+    background: rgba(34, 139, 34, 0.1);
+    border-color: #228b22;
+}
+
+#note_file {
+    display: none;
+}
+
+.file-info {
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    display: none;
+}
+
+.file-info.show {
+    display: block;
+}
+
+.file-info .remove-file {
+    color: #dc143c;
+    cursor: pointer;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.tags-input-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.tags-display {
+    min-height: 50px;
+    padding: 10px;
+    border: 2px solid #333;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    cursor: text;
+    transition: border-color 0.3s ease;
+    background: #0a0a0a;
+}
+
+.tags-display:focus-within {
+    border-color: #dc143c;
+}
+
+.tag-item {
+    background: #dc143c;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tag-item .remove {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.tag-input {
+    border: none;
+    outline: none;
+    flex: 1;
+    min-width: 120px;
+    font-size: 16px;
+    padding: 6px;
+    background: transparent;
+    color: white;
+}
+
+.tag-input::placeholder {
+    color: #666;
+}
+
+.suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #0a0a0a;
+    border: 2px solid #dc143c;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.suggestions.show {
+    display: block;
+}
+
+.suggestion-item {
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    color: #ccc;
+}
+
+.suggestion-item:hover {
+    background: #1a1a1a;
+    color: #dc143c;
+}
+
+.btn {
+    width: 100%;
+    padding: 5%;
+    background: #dc143c;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(220, 20, 60, 0.4);
+}
+
+.btn:hover {
+    background: #b01030;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 20, 60, 0.6);
+}
+
+.btn-secondary {
+    background: #666;
+    box-shadow: 0 4px 15px rgba(102, 102, 102, 0.4);
+}
+
+.btn-secondary:hover {
+    background: #555;
+    box-shadow: 0 6px 20px rgba(102, 102, 102, 0.6);
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.auth-links a {
+    color: #dc143c;
+    text-decoration: none;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    color: #ccc;
+}
+
+.message {
+    background: #dc143c;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: slideDown 0.5s ease;
+}
+
+.error {
+    background: #ff4444;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.archive-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.archive-header h1 {
+    margin-bottom: 20px;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+}
+
+.search-box input {
+    max-width: 500px;
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #333;
+    border-radius: 12px;
+    font-size: 16px;
+    background: #1a1a1a;
+    color: white;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #dc143c;
+    background: #222;
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.note-card {
+    background: #1a1a1a;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    border: 1px solid #333;
+    cursor: pointer;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    border-color: #dc143c;
+}
+
+.note-text {
+    color: #ccc;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    word-wrap: break-word;
+    flex: 1;
+    padding-top: 40px; /* Platz für Buttons oben */
+    min-height: 60px;
+}
+
+.note-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.tag {
+    background: #dc143c;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.note-date {
+    color: #666;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.note-file {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #0a0a0a;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+
+.note-file a {
+    color: #dc143c;
+    text-decoration: none;
+    font-size: 13px;
+    word-break: break-all;
+}
+
+.note-file a:hover {
+    text-decoration: underline;
+}
+
+.no-notes {
+    text-align: center;
+    color: #666;
+    font-size: 18px;
+    margin-top: 50px;
+}
+
+.edit-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.edit-main {
+    flex: 1;
+}
+
+.edit-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 80px;
+    flex-shrink: 0;
+}
+
+.action-btn {
+    width: 80px;
+    height: 80px;
+    border: none;
+    border-radius: 16px;
+    font-size: 32px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn.save {
+    background: #4caf50;
+}
+
+.action-btn.save:hover {
+    background: #45a049;
+    transform: scale(1.05);
+}
+
+.action-btn.delete {
+    background: #dc143c;
+}
+
+.action-btn.delete:hover {
+    background: #b01030;
+    transform: scale(1.05);
+}
+
+.action-btn.cancel {
+    background: #FFBF00;
+    text-decoration: none;
+    color: black;
+}
+
+.action-btn.cancel:hover {
+    background: #FFA500;
+    transform: scale(1.05);
+}
+
+.bookmark-section {
+    margin-bottom: 40px;
+}
+
+.bookmark-section h2 {
+    text-align: left;
+    color: #dc143c;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.bookmark-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #666;
+    transition: all 0.3s ease;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+.bookmark-btn:hover {
+    color: #dc143c;
+    transform: scale(1.2);
+}
+
+.bookmark-btn.bookmarked {
+    color: #dc143c;
+}
+
+/* Cookie Banner Styles */
+.cookie-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.cookie-content {
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid #dc143c;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.cookie-title {
+    color: #dc143c;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.cookie-text {
+    color: white;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.cookie-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cookie-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.cookie-btn.accept {
+    background: #dc143c;
+    color: white;
+}
+
+.cookie-btn.accept:hover {
+    background: #b01030;
+    transform: translateY(-2px);
+}
+
+.cookie-btn.info {
+    background: #666;
+    color: white;
+}
+
+.cookie-btn.info:hover {
+    background: #555;
+}
+
+@media (max-width: 768px) {
+    .container.archive {
+        margin-top: 100px;
+    }
+    
+    .nav {
+        flex-direction: row;
+        gap: 15px;
+        padding: 12px 15px;
+        justify-content: space-between;
+    }
+    
+    .nav-left {
+        width: auto;
+        justify-content: flex-start;
+    }
+    
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .edit-container {
+        flex-direction: column;
+    }
+    
+    .edit-actions {
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .action-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+    .user-menu {
+        margin-left: auto;
+    }
+    
+    .cookie-buttons {
+        flex-direction: column;
+    }
+    
+    .cookie-btn {
+        width: 100%;
+    }
+    
+    .note-text {
+        padding-top: 35px; /* Weniger Platz auf mobilen Geräten */
+    }
+}
+
+.LoginText {
+    color: white;
+}
+
+/* Swipe Indicator Styles */
+.swipe-indicator {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    pointer-events: none;
+    z-index: 9998;
+    animation: fadeIn 0.5s ease;
+}
+
+.swipe-hint-left,
+.swipe-hint-right {
+    background: rgba(220, 20, 60, 0.9);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+.swipe-hint-left {
+    margin-right: auto;
+}
+
+.swipe-hint-right {
+    margin-left: auto;
+}
+
+.swipe-indicator.fade-out .swipe-hint-left,
+.swipe-indicator.fade-out .swipe-hint-right {
+    opacity: 0;
+}
+
+/* Swipe Animation für Seitenübergänge */
+.swipe-transition {
+    transition: transform 0.3s ease;
+}
+
+.swipe-left {
+    transform: translateX(-100%);
+}
+
+.swipe-right {
+    transform: translateX(100%);
+}
+
+/* Mobile-spezifische Verbesserungen */
+@media (max-width: 768px) {
+    .nav-toggle {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+    
+    /* Größere Touch-Targets für mobile Geräte */
+    .note-card,
+    .btn,
+    .action-btn,
+    .dropdown-item {
+        min-height: 44px; /* Apple's empfohlene Mindestgröße */
+    }
+    
+    /* Swipe-Hints für verschiedene Bildschirmgrößen anpassen */
+    .swipe-hint-left,
+    .swipe-hint-right {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+}
+
+/* Animation für besseres Swipe-Feedback */
+@keyframes swipeHint {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+    100% { transform: translateX(0); }
+}
+
+.swipe-hint-right {
+    animation: swipeHint 2s infinite;
+}
+
+.swipe-hint-left {
+    animation: swipeHint 2s infinite;
+}
+
+/* Haptic Feedback Simulation für Geräte ohne Vibration */
+.swipe-feedback {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(220, 20, 60, 0.1);
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.swipe-feedback.active {
+    opacity: 1;
+}
+
+/* Vereinfachte Profil-Seiten Styles */
+.profile-simple {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profile-field {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #333;
+    transition: all 0.3s ease;
+}
+
+.profile-field:hover {
+    border-color: #444;
+}
+
+.field-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.field-header h3 {
+    color: #fff;
+    font-size: 16px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.edit-toggle {
+    background: #dc143c;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.edit-toggle:hover {
+    background: #b01030;
+    transform: translateY(-1px);
+}
+
+.field-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.current-value {
+    color: #ccc;
+    font-size: 15px;
+}
+
+.verified-badge {
+    background: #4caf50;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.unverified-badge {
+    background: #dc143c;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.field-edit {
+    animation: slideDown 0.3s ease;
+}
+
+.form-row {
+    margin-bottom: 12px;
+}
+
+.form-row input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #0a0a0a;
+    color: white;
+    transition: border-color 0.3s ease;
+}
+
+.form-row input:focus {
+    outline: none;
+    border-color: #dc143c;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-cancel, .btn-save {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel {
+    background: #666;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background: #555;
+}
+
+.btn-save {
+    background: #dc143c;
+    color: white;
+}
+
+.btn-save:hover {
+    background: #b01030;
+}
+
+/* Responsive Design für Profil */
+@media (max-width: 768px) {
+    .profile-field {
+        padding: 15px;
+    }
+    
+    .field-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .field-header h3 {
+        font-size: 15px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* PROFIL SEITEN STYLES */
+.profile-simple {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.profile-field {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #333;
+    transition: all 0.3s ease;
+}
+
+.profile-field:hover {
+    border-color: #444;
+    transform: translateY(-2px);
+}
+
+.field-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.field-header h3 {
+    color: #fff;
+    font-size: 18px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.edit-toggle {
+    background: #dc143c;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+}
+
+.edit-toggle:hover {
+    background: #b01030;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 20, 60, 0.5);
+}
+
+.field-display {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.current-value {
+    color: #ccc;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.verified-badge {
+    background: #4caf50;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.unverified-badge {
+    background: #dc143c;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.field-edit {
+    animation: slideDown 0.3s ease;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    border: 1px solid #dc143c;
+}
+
+.form-row {
+    margin-bottom: 15px;
+}
+
+.form-row input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    font-size: 16px;
+    background: #0a0a0a;
+    color: white;
+    transition: border-color 0.3s ease;
+    font-family: inherit;
+}
+
+.form-row input:focus {
+    outline: none;
+    border-color: #dc143c;
+    background: #111;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-cancel, .btn-save {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.btn-cancel {
+    background: #666;
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 102, 102, 0.3);
+}
+
+.btn-cancel:hover {
+    background: #555;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 102, 102, 0.5);
+}
+
+.btn-save {
+    background: #dc143c;
+    color: white;
+    box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+}
+
+.btn-save:hover {
+    background: #b01030;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 20, 60, 0.5);
+}
+
+/* Responsive Design für Profil */
+@media (max-width: 768px) {
+    .profile-field {
+        padding: 20px;
+    }
+    
+    .field-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .field-header h3 {
+        font-size: 16px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn-cancel, .btn-save {
+        width: 100%;
+    }
+    
+    .edit-toggle {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Animation für das Einblenden der Edit-Formulare */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Scrollleiste für Webseiten */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff0000;
+    border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #cc0000;
+}
+
+/* Für Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #ff0000 #000000;
+}
+/* Kopieren Button Styles */
+.copy-btn {
+    position: absolute;
+    top: 15px;
+    right: 50px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #666;
+    transition: all 0.3s ease;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    z-index: 2;
+}
+
+.copy-btn:hover {
+    background: rgba(220, 20, 60, 0.1);
+    color: #dc143c;
+}
+
+.copy-btn.copied {
+    color: #4caf50;
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.copy-btn.copied::after {
+    content: '✓';
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #4caf50;
+    color: white;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Anpassung für mobile Geräte */
+@media (max-width: 768px) {
+    .copy-btn {
+        right: 45px;
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+}
+.message, .error {
+    transition: opacity 0.5s ease;
+}
+
+.message.hiding, .error.hiding {
+    opacity: 0;
+}
+.search-box {
+    position: relative;
+    width: 100%;
+    max-width: 600px; /* Breiter gemacht */
+    margin: 0 auto; /* Mittig zentrieren */
+    padding: 0 20px; /* Etwas Abstand zu den Seiten */
+}
+
+#searchForm {
+    display: block !important;
+    width: 100%;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 12px 20px; /* Mehr Padding für bessere Bedienbarkeit */
+    border: 1px solid #333;
+    border-radius: 25px; /* Etwas mehr Rundung */
+    background: #1a1a1a;
+    color: white;
+    font-size: 16px; /* Größere Schrift */
+    outline: none;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+#searchInput:focus {
+    border-color: #dc143c;
+    box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.3); /* Stärkerer Shadow */
+    background: #222; /* Leicht hellerer Hintergrund beim Fokus */
+}
+
+#searchInput::placeholder {
+    color: #888;
+    font-size: 14px;
+}
+/* Aufzählungs-Stile */
+.note-text ul {
+    margin: 10px 0;
+    padding-left: 20px;
+    list-style: none;
+}
+
+.note-text ul li {
+    position: relative;
+    margin-bottom: 5px;
+    padding-left: 20px;
+    color: #ccc;
+}
+
+.note-text ul li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #dc143c;
+    font-weight: bold;
+}
+
+.note-text ol {
+    margin: 10px 0;
+    padding-left: 25px;
+    list-style: none;
+    counter-reset: list-counter;
+}
+
+.note-text ol li {
+    position: relative;
+    margin-bottom: 5px;
+    padding-left: 0;
+    counter-increment: list-counter;
+    color: #ccc;
+}
+
+.note-text ol li::before {
+    content: counter(list-counter) ".";
+    position: absolute;
+    left: -25px;
+    color: #dc143c;
+    font-weight: bold;
+    width: 20px;
+    text-align: right;
+}
+
+/* KORREKTE NOTIZ-KARTEN STYLES */
+.note-card {
+    background: #1a1a1a;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    border: 1px solid #333;
+    cursor: pointer;
+    min-height: 200px;
+    display: block; /* WICHTIG: flex entfernen */
+    overflow: hidden;
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    border-color: #dc143c;
+}
+
+/* BUTTONS CONTAINER - ABSOLUTE POSITION */
+.note-card-buttons {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.note-card-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(26, 26, 26, 0.95);
+    color: #ccc;
+    border: 1px solid #333;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.note-card-btn:hover {
+    transform: scale(1.1);
+    background: #dc143c;
+    color: white;
+    border-color: #dc143c;
+}
+
+.note-card-btn.copy-btn.copied {
+    background: #4caf50;
+    color: white;
+    border-color: #4caf50;
+}
+
+.note-card-btn.bookmark-btn.bookmarked {
+    background: #dc143c;
+    color: white;
+    border-color: #dc143c;
+}
+
+/* TEXT CONTENT - BEGINNT MIT PADDING OBEN */
+.note-text-content {
+    padding-top: 45px; /* GENUG PLATZ FÜR BUTTONS */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.note-text {
+    color: #ccc;
+    line-height: 1.6;
+    word-wrap: break-word;
+    margin: 0 0 15px 0;
+    padding: 0;
+    flex: 1;
+}
+
+.note-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.tag {
+    background: #dc143c;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.note-date {
+    color: #666;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.note-file {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    border: 1px solid #333;
+}
+
+.note-file a {
+    color: #dc143c;
+    text-decoration: none;
+    font-size: 12px;
+    word-break: break-all;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.note-file a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 768px) {
+    .note-card {
+        padding: 15px;
+        min-height: 180px;
+    }
+    
+    .note-card-buttons {
+        top: 12px;
+        right: 12px;
+        gap: 6px;
+    }
+    
+    .note-card-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+    
+    .note-text-content {
+        padding-top: 40px; /* Weniger Platz auf mobilen Geräten */
+    }
+    
+    .note-text {
+        font-size: 14px;
+    }
+}

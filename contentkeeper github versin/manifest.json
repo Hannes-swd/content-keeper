@@ -1,0 +1,18 @@
+{
+  "name": "Contet Keeper",
+  "short_name": "ContetKeeper",
+  "description": "Deine sichere Notiz-App",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#dc143c",
+  "orientation": "portrait",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "icons/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
